@@ -1,0 +1,72 @@
+{
+  "name": "dsh-freefall-voice",
+  "version": "0.2.0",
+  "description": "在 DeepSeek Harness 左侧栏启动和停止真实桌面语音控制，由 Freefall 驱动 Windows 输入执行器。",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Carlsir/dsh-freefall-voice.git"
+  },
+  "homepage": "https://github.com/Carlsir/dsh-freefall-voice#readme",
+  "bugs": {
+    "url": "https://github.com/Carlsir/dsh-freefall-voice/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "freefall",
+    "voice-control",
+    "computer-use"
+  ],
+  "os": [
+    "win32"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./runtime/mcp_bridge.mjs": "./runtime/mcp_bridge.mjs",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs/screenshots/*.png",
+    "runtime/voice_worker.py",
+    "runtime/mcp_bridge.mjs",
+    "runtime/mcp_stdio.py",
+    "runtime/requirements.lock",
+    "runtime/pydeps/**/*",
+    "freefall/src/**/*",
+    "freefall/LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "third_party_licenses/**/*",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node --check runtime/mcp_bridge.mjs",
+    "test:runtime": "node tests/check_runtime_manager.mjs && node tests/check_worker_failures.mjs",
+    "test:mcp": "node tests/probe-mcp.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

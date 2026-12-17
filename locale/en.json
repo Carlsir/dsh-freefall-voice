@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Freefall desktop agent",
+    "description": "Start or stop live desktop voice control from the DSH sidebar. It captures the microphone and screen, understands speech and drives the Windows input executor. The nine Freefall MCP tools remain available; disabling the bundle ends the runtime and removes the control."
+  }
+}

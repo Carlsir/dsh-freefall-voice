@@ -1,0 +1,25 @@
+# input: DSH 插件包机制、包内隔离依赖与受管 Python
+# output: 注册桌面语音控制侧栏入口、独立运行端及九个 Freefall MCP 工具
+# pos: dsh-freefall-voice 的挂载配置；在 DSH 插件管理中启用或停用此包
+# 一旦我被更新，务必更新我的开头注释，以及所属文件夹的 md。
+- insert:
+    - id: dsh-freefall-voice
+      name: 'dsh-freefall-voice'
+      config: {}
+    - id: dsh-freefall-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: freefall
+        transport: stdio
+        command: !!js process.execPath
+        args:
+          - !!js "process.getBuiltinModule('node:url').fileURLToPath(new URL('./node_modules/dsh-freefall-voice/runtime/mcp_bridge.mjs', ctx.fiber.entry.parent.ctx.baseUrl))"
+        cwd: !!js "process.getBuiltinModule('node:url').fileURLToPath(ctx.fiber.entry.parent.ctx.baseUrl)"
+        env:
+          ELECTRON_RUN_AS_NODE: '1'
+          DEEPSEEK_API_KEY: !!js "process.env.DEEPSEEK_API_KEY || process.env.Deepseek_API || ''"
+          PYTHONIOENCODING: utf-8
+          PYTHONUTF8: '1'
+        startupTimeoutMs: 30000
+        toolCallTimeoutMs: 60000
+        failOnStartupError: true

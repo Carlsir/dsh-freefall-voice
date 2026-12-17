@@ -1,0 +1,8 @@
+node_modules/
+*.tgz
+*.log
+__pycache__/
+*.pyc
+runtime/evidence/
+runtime/pydeps/
+.DS_Store

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Freefall 桌面智能体",
+    "description": "在 DSH 左侧栏启动或停止真实桌面语音控制：采集麦克风与屏幕，理解语音，交由 Windows 输入执行器操作桌面。同时保留九个 Freefall MCP 工具；停用插件会结束运行端并移除控制入口。"
+  }
+}
